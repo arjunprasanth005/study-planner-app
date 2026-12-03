@@ -1,0 +1,136 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tahoma',sans-serif;background:#12121a;padding:20px;display:flex;flex-direction:column;gap:30px}
+.page-label{font-size:11px;font-weight:500;color:#5a5a7a;letter-spacing:.1em;margin-bottom:10px}
+.page{background:#12121a;border-radius:12px;border:0.5px solid #2a2a3a;padding:24px;overflow:hidden}
+.page-title{font-size:18px;font-weight:700;color:#e0e0f0;margin-bottom:4px}
+.page-sub{font-size:12px;color:#5a5a7a;margin-bottom:20px}
+.section-title{font-size:11px;color:#5a5a7a;letter-spacing:.05em;margin-bottom:10px}
+.task-row{display:flex;align-items:center;gap:10px;background:#1a1a28;border-radius:8px;padding:10px 12px;border:0.5px solid #2a2a3a;margin-bottom:6px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.task-name{font-size:13px;color:#c0c0d8;flex:1}
+.task-name.done{text-decoration:line-through;color:#44445a}
+.task-tag{font-size:11px;padding:2px 8px;border-radius:99px}
+.tag-math{background:#1a1a2e;color:#818cf8}
+.tag-bio{background:#1a2a1a;color:#34d399}
+.tag-hist{background:#2a1a1a;color:#f87171}
+.task-due{font-size:11px;color:#fbbf24}
+.task-actions{display:flex;gap:6px}
+.action-btn{background:transparent;border:0.5px solid #2a2a3a;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer}
+.complete-btn{color:#34d399;border-color:#34d399}
+.delete-btn{color:#f87171;border-color:#f87171}
+.filter-row{display:flex;gap:8px;margin-bottom:16px}
+.filter-btn{background:#1a1a28;border:0.5px solid #2a2a3a;border-radius:6px;padding:5px 12px;font-size:12px;color:#9090b0;cursor:pointer}
+.filter-btn.active{background:#2a1a4a;color:#a78bfa;border-color:#a78bfa}
+.timer-big{text-align:center;padding:30px 0}
+.timer-display{font-size:64px;font-weight:700;color:#a78bfa;letter-spacing:2px;margin-bottom:8px}
+.timer-sub{font-size:13px;color:#5a5a7a;margin-bottom:24px}
+.timer-btns{display:flex;justify-content:center;gap:10px;margin-bottom:24px}
+.timer-btn{padding:10px 24px;border-radius:8px;font-size:13px;cursor:pointer;border:none}
+.t-start{background:#2a1a4a;color:#a78bfa}
+.t-reset{background:#1a1a28;color:#9090b0;border:0.5px solid #2a2a3a}
+.session-row{display:flex;justify-content:center;gap:8px;margin-bottom:24px}
+.session-dot{width:10px;height:10px;border-radius:50%;background:#2a2a3a}
+.session-dot.done{background:#a78bfa}
+.session-dot.current{background:#a78bfa;box-shadow:0 0 0 3px #2a1a4a}
+.stats-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat-mini{background:#1a1a28;border-radius:10px;padding:12px;border:0.5px solid #2a2a3a;text-align:center}
+.stat-num{font-size:18px;font-weight:700}
+.stat-label{font-size:11px;color:#5a5a7a;margin-top:2px}
+.settings-row{background:#1a1a28;border-radius:10px;padding:16px;border:0.5px solid #2a2a3a;margin-bottom:10px}
+.settings-label{font-size:12px;color:#5a5a7a;margin-bottom:8px}
+.settings-input{background:#12121a;border:0.5px solid #2a2a3a;border-radius:6px;padding:8px 12px;font-size:13px;color:#e0e0f0;width:100%}
+.settings-options{display:flex;gap:8px}
+.opt-btn{background:#12121a;border:0.5px solid #2a2a3a;border-radius:6px;padding:6px 14px;font-size:12px;color:#9090b0;cursor:pointer;flex:1;text-align:center}
+.opt-btn.active{background:#2a1a4a;color:#a78bfa;border-color:#a78bfa}
+.save-btn{background:#2a1a4a;color:#a78bfa;border:none;border-radius:8px;padding:10px;font-size:13px;cursor:pointer;width:100%;margin-top:10px}
+</style>
+
+<h2 class="sr-only">Bakame app — three page designs: My Tasks, Study Timer, and Settings</h2>
+
+<div>
+  <div class="page-label">PAGE 1 — MY TASKS</div>
+  <div class="page">
+    <div class="page-title">My Tasks</div>
+    <div class="page-sub">4 tasks pending · 2 completed</div>
+    <div class="filter-row">
+      <div class="filter-btn active">All</div>
+      <div class="filter-btn">Today</div>
+      <div class="filter-btn">Maths</div>
+      <div class="filter-btn">Biology</div>
+      <div class="filter-btn">History</div>
+    </div>
+    <div class="section-title">PENDING</div>
+    <div class="task-row"><div class="dot" style="background:#34d399"></div><div class="task-name">Write lab report</div><span class="task-tag tag-bio">Biology</span><div class="task-due">Today</div><div class="task-actions"><button class="action-btn complete-btn">✓ Done</button><button class="action-btn delete-btn">✕</button></div></div>
+    <div class="task-row"><div class="dot" style="background:#818cf8"></div><div class="task-name">Chapter 4 exercises</div><span class="task-tag tag-math">Maths</span><div class="task-due" style="color:#5a5a7a">Tomorrow</div><div class="task-actions"><button class="action-btn complete-btn">✓ Done</button><button class="action-btn delete-btn">✕</button></div></div>
+    <div class="task-row"><div class="dot" style="background:#f87171"></div><div class="task-name">WW2 essay draft</div><span class="task-tag tag-hist">History</span><div class="task-due" style="color:#5a5a7a">This week</div><div class="task-actions"><button class="action-btn complete-btn">✓ Done</button><button class="action-btn delete-btn">✕</button></div></div>
+    <br>
+    <div class="section-title">COMPLETED</div>
+    <div class="task-row"><div class="dot" style="background:#44445a"></div><div class="task-name done">Read pages 40–60</div><span class="task-tag tag-hist">History</span><div class="task-due" style="color:#44445a">Done</div><div class="task-actions"><button class="action-btn delete-btn">✕</button></div></div>
+  </div>
+</div>
+
+<div>
+  <div class="page-label">PAGE 2 — STUDY TIMER</div>
+  <div class="page">
+    <div class="page-title">Study Timer</div>
+    <div class="page-sub">Pomodoro technique — 25 min focus sessions</div>
+    <div class="timer-big">
+      <div class="timer-display">25:00</div>
+      <div class="timer-sub">Session 1 of 4</div>
+      <div class="session-row">
+        <div class="session-dot current"></div>
+        <div class="session-dot"></div>
+        <div class="session-dot"></div>
+        <div class="session-dot"></div>
+      </div>
+      <div class="timer-btns">
+        <button class="timer-btn t-start">▶ Start session</button>
+        <button class="timer-btn t-reset">↺ Reset</button>
+      </div>
+    </div>
+    <div class="stats-mini">
+      <div class="stat-mini"><div class="stat-num" style="color:#a78bfa">0</div><div class="stat-label">Sessions today</div></div>
+      <div class="stat-mini"><div class="stat-num" style="color:#34d399">0h 0m</div><div class="stat-label">Study time</div></div>
+      <div class="stat-mini"><div class="stat-num" style="color:#fbbf24">5 min</div><div class="stat-label">Break time</div></div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <div class="page-label">PAGE 3 — SETTINGS</div>
+  <div class="page">
+    <div class="page-title">Settings</div>
+    <div class="page-sub">Personalise your Bakame experience</div>
+    <div class="settings-row">
+      <div class="settings-label">Your name</div>
+      <input class="settings-input" placeholder="Enter your name..." />
+    </div>
+    <div class="settings-row">
+      <div class="settings-label">Appearance</div>
+      <div class="settings-options">
+        <div class="opt-btn active">System</div>
+        <div class="opt-btn">Dark</div>
+        <div class="opt-btn">Light</div>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div class="settings-label">Timer duration</div>
+      <div class="settings-options">
+        <div class="opt-btn active">25 min</div>
+        <div class="opt-btn">50 min</div>
+        <div class="opt-btn">Custom</div>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div class="settings-label">Break duration</div>
+      <div class="settings-options">
+        <div class="opt-btn active">5 min</div>
+        <div class="opt-btn">10 min</div>
+        <div class="opt-btn">15 min</div>
+      </div>
+    </div>
+    <button class="save-btn">Save settings</button>
+  </div>
+</div>

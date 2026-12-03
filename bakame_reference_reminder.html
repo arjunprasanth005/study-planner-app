@@ -1,0 +1,86 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tahoma&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.app{display:flex;background:#12121a;border-radius:14px;border:0.5px solid #2a2a3a;overflow:hidden;font-family:'Tahoma',sans-serif;min-height:520px}
+.sidebar{width:190px;background:#0e0e16;padding:20px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;border-right:0.5px solid #2a2a3a}
+.logo{font-size:18px;font-weight:700;color:#e0e0f0;padding:8px 10px 20px;font-family:'Tahoma',sans-serif}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:13px;color:#9090b0;cursor:pointer;font-family:'Tahoma',sans-serif}
+.nav-btn.active{background:#1e1e2e;color:#a78bfa}
+.nav-section{font-size:11px;color:#444460;padding:14px 10px 6px;font-family:'Tahoma',sans-serif}
+.content{flex:1;padding:24px;background:#12121a}
+.page-title{font-size:20px;font-weight:700;color:#e0e0f0;margin-bottom:6px;font-family:'Tahoma',sans-serif}
+.page-sub{font-size:12px;color:#5a5a7a;margin-bottom:20px;font-family:'Tahoma',sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:#1a1a28;border-radius:10px;padding:12px 14px;border:0.5px solid #2a2a3a}
+.stat-num{font-size:22px;font-weight:700;font-family:'Tahoma',sans-serif}
+.stat-label{font-size:11px;color:#5a5a7a;margin-top:2px;font-family:'Tahoma',sans-serif}
+.section-title{font-size:11px;font-weight:700;color:#5a5a7a;margin-bottom:10px;letter-spacing:.05em;font-family:'Tahoma',sans-serif}
+.tasks{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.task{display:flex;align-items:center;gap:10px;background:#1a1a28;border-radius:8px;padding:10px 12px;border:0.5px solid #2a2a3a}
+.task-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.task-name{font-size:13px;color:#c0c0d8;flex:1;font-family:'Tahoma',sans-serif}
+.task-name.done{text-decoration:line-through;color:#44445a}
+.task-tag{font-size:11px;padding:2px 8px;border-radius:99px;font-family:'Tahoma',sans-serif}
+.tag-bio{background:#1a2a1a;color:#34d399}
+.tag-math{background:#1a1a2e;color:#818cf8}
+.tag-hist{background:#2a1a1a;color:#f87171}
+.task-due{font-size:11px;color:#44445a;font-family:'Tahoma',sans-serif}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.subj{background:#1a1a28;border-radius:10px;padding:12px;border:0.5px solid #2a2a3a}
+.subj-name{font-size:13px;font-weight:700;color:#c0c0d8;margin-bottom:6px;font-family:'Tahoma',sans-serif}
+.subj-bar-bg{background:#2a2a3a;border-radius:99px;height:4px;margin-bottom:4px}
+.subj-bar{height:4px;border-radius:99px}
+.subj-count{font-size:11px;color:#44445a;font-family:'Tahoma',sans-serif}
+.timer-mini{background:#1a1a28;border-radius:10px;padding:12px 14px;border:0.5px solid #2a2a3a;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.timer-face{font-size:20px;font-weight:700;color:#a78bfa;min-width:56px;font-family:'Tahoma',sans-serif}
+.timer-label{font-size:12px;color:#5a5a7a;font-family:'Tahoma',sans-serif}
+.timer-btn{margin-left:auto;background:#2a1a4a;border:none;border-radius:6px;padding:6px 12px;font-size:12px;color:#a78bfa;cursor:pointer;font-family:'Tahoma',sans-serif}
+</style>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo">bakame</div>
+    <div class="nav-btn active">Dashboard</div>
+    <div class="nav-btn">My Tasks</div>
+    <div class="nav-btn">Study Timer</div>
+    <div class="nav-btn">Schedule</div>
+    <div class="nav-section">SUBJECTS</div>
+    <div class="nav-btn">Biology</div>
+    <div class="nav-btn">Math</div>
+    <div class="nav-btn" style="margin-top:auto">Settings</div>
+  </div>
+
+  <div class="content">
+    <div class="page-title">Good evening</div>
+    <div class="page-sub">You have 3 tasks due today</div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-num" style="color:#a78bfa">8</div><div class="stat-label">Tasks pending</div></div>
+      <div class="stat"><div class="stat-num" style="color:#34d399">5</div><div class="stat-label">Completed today</div></div>
+      <div class="stat"><div class="stat-num" style="color:#fbbf24">2h 40m</div><div class="stat-label">Study time today</div></div>
+    </div>
+
+    <div class="timer-mini">
+      <div>
+        <div class="timer-face">25:00</div>
+        <div class="timer-label">Pomodoro timer</div>
+      </div>
+      <button class="timer-btn">▶ Start session</button>
+    </div>
+
+    <div class="section-title">TODAY'S TASKS</div>
+    <div class="tasks">
+      <div class="task"><div class="task-dot" style="background:#34d399"></div><div class="task-name">Write lab report</div><span class="task-tag tag-bio">Biology</span><div class="task-due">Today</div></div>
+      <div class="task"><div class="task-dot" style="background:#818cf8"></div><div class="task-name">Chapter 4 exercises</div><span class="task-tag tag-math">Math</span><div class="task-due">Today</div></div>
+      <div class="task"><div class="task-dot" style="background:#f87171"></div><div class="task-name done">Read pages 40–60</div><span class="task-tag tag-hist">History</span><div class="task-due">Done</div></div>
+    </div>
+
+    <div class="section-title">SUBJECTS</div>
+    <div class="subjects">
+      <div class="subj"><div class="subj-name">Biology</div><div class="subj-bar-bg"><div class="subj-bar" style="width:60%;background:#34d399"></div></div><div class="subj-count">3 / 5 tasks done</div></div>
+      <div class="subj"><div class="subj-name">Math</div><div class="subj-bar-bg"><div class="subj-bar" style="width:30%;background:#818cf8"></div></div><div class="subj-count">2 / 6 tasks done</div></div>
+      <div class="subj"><div class="subj-name">History</div><div class="subj-bar-bg"><div class="subj-bar" style="width:80%;background:#f87171"></div></div><div class="subj-count">4 / 5 tasks done</div></div>
+    </div>
+  </div>
+</div>
